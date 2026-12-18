@@ -4,7 +4,9 @@ a{color:#e8e4dc}
 a:hover{color:#fff}
 .wrap{max-width:1360px;margin:0 auto;padding-left:4%;padding-right:4%}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:28px;padding-bottom:28px}
-.brand{margin:0;font-weight:800;font-size:22px;letter-spacing:.3em;text-decoration:none;padding:8px 0}
+.brand{margin:0;line-height:0;padding:8px 0}
+.brand img{display:block;height:56px;width:auto}
+@media (max-width:640px){.brand img{height:44px}}
 .nav{font-size:16px;letter-spacing:.2em;text-decoration:none;padding:12px 0}
 .games{padding-top:24px;padding-bottom:90px;display:flex;flex-direction:column;gap:20px}
 .tile{position:relative;display:block;text-decoration:none;overflow:hidden}
