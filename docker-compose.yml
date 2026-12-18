@@ -43,6 +43,29 @@ services:
       timeout: 20s
       retries: 10
 
+  # Nightly backup (04:00 Japan time) of the database and wp-content to the NAS
+  # "maho" over Tailscale. Keeps the newest 14. BACKUP_SMB_PASSWORD is typed
+  # into Coolify (Environment Variables), never stored in this repository.
+  backup:
+    build: ./backup
+    restart: unless-stopped
+    volumes:
+      - wordpress-files:/site:ro
+    environment:
+      - SITE=chocomame
+      - DB_HOST=mariadb
+      - DB_NAME=wordpress
+      - DB_USER=$SERVICE_USER_WORDPRESS
+      - DB_PASSWORD=$SERVICE_PASSWORD_WORDPRESS
+      - BACKUP_SMB_HOST=100.80.133.114
+      - BACKUP_SMB_SHARE=site-backups
+      - BACKUP_SMB_USER=${BACKUP_SMB_USER:-backup}
+      - BACKUP_SMB_PASSWORD=${BACKUP_SMB_PASSWORD:-}
+      - BACKUP_KEEP=14
+    depends_on:
+      mariadb:
+        condition: service_healthy
+
 volumes:
   wordpress-files:
   mariadb-data:
