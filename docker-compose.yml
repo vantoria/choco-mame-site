@@ -1,0 +1,48 @@
+# WordPress for choco-mame.jp, deployed by Coolify (Docker Compose build pack).
+# Only the theme comes from this repository. Games, uploads, plugins and
+# settings live in the two volumes below and are not touched by a deploy.
+#
+# The $SERVICE_... values are created and remembered by Coolify.
+# Set the domain for the "wordpress" service in Coolify (port 80).
+services:
+  wordpress:
+    build: .
+    restart: unless-stopped
+    volumes:
+      - wordpress-files:/var/www/html
+    environment:
+      - WORDPRESS_DB_HOST=mariadb
+      - WORDPRESS_DB_USER=$SERVICE_USER_WORDPRESS
+      - WORDPRESS_DB_PASSWORD=$SERVICE_PASSWORD_WORDPRESS
+      - WORDPRESS_DB_NAME=wordpress
+      # Only these addresses (office, home) may open the WordPress setup screen.
+      - INSTALL_ALLOW_IPS=211.5.144.162 14.8.21.96
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+
+  mariadb:
+    image: mariadb:11
+    restart: unless-stopped
+    volumes:
+      - mariadb-data:/var/lib/mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=$SERVICE_PASSWORD_ROOT
+      - MYSQL_DATABASE=wordpress
+      - MYSQL_USER=$SERVICE_USER_WORDPRESS
+      - MYSQL_PASSWORD=$SERVICE_PASSWORD_WORDPRESS
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 20s
+      retries: 10
+
+volumes:
+  wordpress-files:
+  mariadb-data:

@@ -1,0 +1,62 @@
+/*
+Theme Name: Choco Mame
+Description: チョコマメ landing page. A list of game covers; hover shows the text, click opens the store page. Font and page-load animation are chosen in the Customizer.
+Version: 1.0.0
+Requires at least: 6.0
+Requires PHP: 7.4
+Text Domain: chocomame
+*/
+*{box-sizing:border-box}
+:root{--f:'Zen Antique',serif;--hw:400}
+body{margin:0;background:#0a0a0c;color:#e8e4dc;font-family:var(--f);font-weight:500;min-height:100vh}
+a{color:#e8e4dc}
+a:hover{color:#fff}
+.wrap{max-width:1360px;margin:0 auto;padding-left:4%;padding-right:4%}
+.top{position:relative;padding-top:28px;padding-bottom:28px}
+.brand{margin:0;line-height:0}
+.brand a{display:inline-block}
+.brand img{display:block;height:56px;width:auto}
+.games{padding-top:24px;padding-bottom:90px;display:flex;flex-direction:column;gap:20px}
+.tile{position:relative;display:block;text-decoration:none;overflow:hidden;background:#131316}
+.tile img{display:block;width:100%;height:auto;aspect-ratio:96/31;object-fit:cover}
+.info{position:absolute;inset:0;background:rgba(8,8,10,.84);display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:4% 6%;opacity:0;transition:opacity .35s}
+.tile:hover .info,.tile:focus-visible .info{opacity:1}
+.line{width:64px;height:2px;background:#b3261e;transform:scaleX(0);transform-origin:left;transition:transform .5s .1s}
+.tile:hover .line,.tile:focus-visible .line{transform:scaleX(1)}
+.info h2{margin:0;font-weight:var(--hw);font-size:clamp(26px,3.4vw,48px);letter-spacing:.04em}
+.info .en,.info .go{font-size:16px;letter-spacing:.2em}
+.info p{margin:0;font-size:17px;line-height:1.9;max-width:560px}
+.foot{padding-bottom:40px;font-size:14px;letter-spacing:.1em;color:#9a968e}
+.empty{padding:60px 0;color:#9a968e}
+
+/* phones have no hover: show the text under each cover */
+@media (hover:none),(max-width:640px){
+  .brand img{height:44px}
+  .info{position:static;opacity:1;background:transparent;padding:16px 0 8px}
+  .line{transform:scaleX(1)}
+  .info h2{font-size:26px}
+  .info p{font-size:15px}
+}
+
+/* page-load animations (Customize > Choco Mame) */
+@keyframes cm-fade{from{opacity:0}to{opacity:1}}
+@keyframes cm-fadeout{to{opacity:0}}
+@keyframes cm-rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes cm-flick{0%{opacity:0;filter:brightness(2)}6%{opacity:1}10%{opacity:.1}18%{opacity:.9}22%{opacity:.15}30%{opacity:1;filter:brightness(1.4)}100%{opacity:1;filter:none}}
+@keyframes cm-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes cm-open{from{clip-path:inset(50% 0 50% 0);opacity:.2}to{clip-path:inset(0);opacity:1}}
+
+.a-rise .brand img{animation:cm-fade 1.1s both}
+.a-rise .tile{animation:cm-rise 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.35s + var(--i,0) * .25s)}
+.a-rise .foot{animation:cm-fade 1s 1.1s both}
+
+.a-lights .brand img{animation:cm-flick 1.5s .1s both}
+.a-lights .tile{animation:cm-flick 1.3s both;animation-delay:calc(.7s + var(--i,0) * .55s)}
+.a-lights .foot{animation:cm-fade 1s 2.2s both}
+
+.a-line .brand img{animation:cm-fade 1s .9s both}
+.a-line .top::after{content:"";position:absolute;left:4%;bottom:10px;height:2px;width:92%;background:#b3261e;transform-origin:left;animation:cm-draw 1s cubic-bezier(.7,0,.2,1) both,cm-fadeout .8s 1.6s forwards}
+.a-line .tile{animation:cm-open 1.1s cubic-bezier(.7,0,.2,1) both;animation-delay:calc(.8s + var(--i,0) * .25s)}
+.a-line .foot{animation:cm-fade 1s 2s both}
+
+@media (prefers-reduced-motion:reduce){*,*::after{animation-duration:.01s!important;animation-delay:0s!important}}
