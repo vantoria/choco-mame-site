@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CHOCOMAME_VERSION', '1.1.0' );
+define( 'CHOCOMAME_VERSION', '1.1.1' );
 
 function chocomame_fonts() {
 	return array(
@@ -200,6 +200,11 @@ add_action(
 	'wp_head',
 	function () {
 		echo '<meta name="theme-color" content="#0a0a0c">' . "\n";
+		if ( ! has_site_icon() ) {
+			$chocomame_assets = get_template_directory_uri() . '/assets/';
+			echo '<link rel="icon" type="image/png" href="' . esc_url( $chocomame_assets . 'icon.png?v=' . CHOCOMAME_VERSION ) . '">' . "\n";
+			echo '<link rel="apple-touch-icon" href="' . esc_url( $chocomame_assets . 'icon-180.png?v=' . CHOCOMAME_VERSION ) . '">' . "\n";
+		}
 		// Language: the visitor's saved choice, else Japanese for Japanese browsers and English for the rest.
 		echo "<script>(function(){var l;try{l=localStorage.getItem('chocomame-lang')}catch(e){}if(l!=='ja'&&l!=='en'){l=/^ja/i.test(navigator.language||'')?'ja':'en'}var d=document.documentElement;d.className+=' l-'+l;d.lang=l})();</script>\n";
 	}
