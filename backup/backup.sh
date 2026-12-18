@@ -21,7 +21,7 @@ chmod 700 "$work"
 # Login details go in a private file, not on the command line.
 printf 'username = %s\npassword = %s\n' "${BACKUP_SMB_USER:-backup}" "$BACKUP_SMB_PASSWORD" > "$work/auth"
 chmod 600 "$work/auth"
-smb() { smbclient "//$HOST/$SHARE" -A "$work/auth" -c "$1"; }
+smb() { smbclient "//$HOST/$SHARE" -A "$work/auth" -t 120 -c "$1"; }
 
 name="$SITE-$(date -u +%Y%m%d-%H%M).tar.gz"
 

@@ -51,6 +51,10 @@ services:
     restart: unless-stopped
     volumes:
       - wordpress-files:/site:ro
+    # The path to the NAS (Tailscale) carries smaller packets than Docker
+    # assumes; this lets large uploads find the right size instead of stalling.
+    sysctls:
+      - net.ipv4.tcp_mtu_probing=2
     environment:
       - SITE=chocomame
       - DB_HOST=mariadb
